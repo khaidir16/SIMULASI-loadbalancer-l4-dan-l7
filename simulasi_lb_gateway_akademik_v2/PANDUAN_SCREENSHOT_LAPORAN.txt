@@ -1,0 +1,46 @@
+PANDUAN SCREENSHOT UNTUK LAPORAN
+
+1. Source code Dockerfile.backend
+   Letakkan di BAB III bagian Implementasi Sistem.
+
+2. Source code compose/i4_round_robin.yml atau compose/i4_least_connections.yml
+   Letakkan di BAB III bagian konfigurasi skenario I4.
+
+3. Source code compose/i7_round_robin.yml atau compose/i7_least_connections.yml
+   Letakkan di BAB III bagian konfigurasi skenario I7.
+
+4. Source code nginx/i4_round_robin.conf
+   Letakkan di BAB III bagian konfigurasi algoritma Round Robin.
+
+5. Source code nginx/i4_least_connections.conf
+   Letakkan di BAB III bagian konfigurasi algoritma Least Connections.
+
+6. Source code backend/server.py
+   Letakkan di BAB III bagian aplikasi backend.
+
+7. Source code tools/load_test.py
+   Letakkan di BAB III bagian metode pengujian.
+
+8. Screenshot browser I4 Round Robin
+   Letakkan di BAB IV sebagai Gambar 4.1.
+
+9. Screenshot terminal I4 Round Robin
+   Letakkan di BAB IV sebagai Gambar 4.2.
+
+10. Screenshot browser I4 Least Connections
+    Letakkan di BAB IV sebagai Gambar 4.3.
+
+11. Screenshot terminal I4 Least Connections
+    Letakkan di BAB IV sebagai Gambar 4.4.
+
+12. Screenshot browser I7 Round Robin
+    Letakkan di BAB IV sebagai Gambar 4.5.
+
+13. Screenshot terminal I7 Round Robin
+    Letakkan di BAB IV sebagai Gambar 4.6.
+
+14. Screenshot browser I7 Least Connections
+    Letakkan di BAB IV sebagai Gambar 4.7.
+
+15. Screenshot terminal I7 Least Connections
+    Letakkan di BAB IV sebagai Gambar 4.8.

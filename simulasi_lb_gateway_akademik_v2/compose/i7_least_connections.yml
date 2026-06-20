@@ -1,0 +1,134 @@
+services:
+  gateway:
+    image: nginx:alpine
+    container_name: academic-i7-least-connections-gateway
+    ports:
+      - "8090:80"
+    volumes:
+      - ../nginx/i7_least_connections.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - i7-node-1
+      - i7-node-2
+      - i7-node-3
+      - i7-node-4
+      - i7-node-5
+      - i7-node-6
+      - i7-node-7
+    networks:
+      - academic-i7-least-connections-net
+
+  i7-node-1:
+    build:
+      context: ..
+      dockerfile: Dockerfile.backend
+    container_name: academic-i7-least-connections-node-1
+    environment:
+      - CLUSTER_LABEL=I7
+      - NODE_NAME=I7-ACADEMIC-NODE-1
+      - NODE_ID=i7-node-1
+      - SERVICE_ROLE=Registrasi KRS
+      - THEME_COLOR=#38bdf8
+      - WORK_DELAY=0.08
+      - JITTER=0.04
+    networks:
+      - academic-i7-least-connections-net
+
+  i7-node-2:
+    build:
+      context: ..
+      dockerfile: Dockerfile.backend
+    container_name: academic-i7-least-connections-node-2
+    environment:
+      - CLUSTER_LABEL=I7
+      - NODE_NAME=I7-ACADEMIC-NODE-2
+      - NODE_ID=i7-node-2
+      - SERVICE_ROLE=Jadwal Kuliah
+      - THEME_COLOR=#22c55e
+      - WORK_DELAY=0.16
+      - JITTER=0.04
+    networks:
+      - academic-i7-least-connections-net
+
+  i7-node-3:
+    build:
+      context: ..
+      dockerfile: Dockerfile.backend
+    container_name: academic-i7-least-connections-node-3
+    environment:
+      - CLUSTER_LABEL=I7
+      - NODE_NAME=I7-ACADEMIC-NODE-3
+      - NODE_ID=i7-node-3
+      - SERVICE_ROLE=Pembayaran UKT
+      - THEME_COLOR=#f59e0b
+      - WORK_DELAY=0.22
+      - JITTER=0.04
+    networks:
+      - academic-i7-least-connections-net
+
+  i7-node-4:
+    build:
+      context: ..
+      dockerfile: Dockerfile.backend
+    container_name: academic-i7-least-connections-node-4
+    environment:
+      - CLUSTER_LABEL=I7
+      - NODE_NAME=I7-ACADEMIC-NODE-4
+      - NODE_ID=i7-node-4
+      - SERVICE_ROLE=Presensi Kuliah
+      - THEME_COLOR=#f43f5e
+      - WORK_DELAY=0.12
+      - JITTER=0.04
+    networks:
+      - academic-i7-least-connections-net
+
+  i7-node-5:
+    build:
+      context: ..
+      dockerfile: Dockerfile.backend
+    container_name: academic-i7-least-connections-node-5
+    environment:
+      - CLUSTER_LABEL=I7
+      - NODE_NAME=I7-ACADEMIC-NODE-5
+      - NODE_ID=i7-node-5
+      - SERVICE_ROLE=Perpustakaan
+      - THEME_COLOR=#a855f7
+      - WORK_DELAY=0.28
+      - JITTER=0.04
+    networks:
+      - academic-i7-least-connections-net
+
+  i7-node-6:
+    build:
+      context: ..
+      dockerfile: Dockerfile.backend
+    container_name: academic-i7-least-connections-node-6
+    environment:
+      - CLUSTER_LABEL=I7
+      - NODE_NAME=I7-ACADEMIC-NODE-6
+      - NODE_ID=i7-node-6
+      - SERVICE_ROLE=E-Learning
+      - THEME_COLOR=#14b8a6
+      - WORK_DELAY=0.18
+      - JITTER=0.04
+    networks:
+      - academic-i7-least-connections-net
+
+  i7-node-7:
+    build:
+      context: ..
+      dockerfile: Dockerfile.backend
+    container_name: academic-i7-least-connections-node-7
+    environment:
+      - CLUSTER_LABEL=I7
+      - NODE_NAME=I7-ACADEMIC-NODE-7
+      - NODE_ID=i7-node-7
+      - SERVICE_ROLE=Nilai Akademik
+      - THEME_COLOR=#fb7185
+      - WORK_DELAY=0.1
+      - JITTER=0.04
+    networks:
+      - academic-i7-least-connections-net
+
+networks:
+  academic-i7-least-connections-net:
+    driver: bridge

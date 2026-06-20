@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+
+WORKDIR /service
+COPY requirements.txt /service/requirements.txt
+RUN pip install --no-cache-dir -r /service/requirements.txt
+COPY backend/server.py /service/server.py
+
+EXPOSE 5000
+CMD ["python", "server.py"]
